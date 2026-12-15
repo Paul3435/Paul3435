@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10332f">
+  <title>Queen’s Gambit Declined · Paul M.</title>
+  <meta name="description" content="Four bars for four voices, scored from the first seven moves of a chess opening.">
+  <meta property="og:image" content="https://paul3435.github.io/Paul3435/opening.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="score.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main>
+    <div class="folio">
+      <section>
+        <div class="title"><h1>Paul M<span>.</span></h1><div class="mark"><span>Queen’s Gambit Declined</span><small>FOR FOUR VOICES</small></div></div>
+        <svg id="staff" viewBox="0 0 824 263" role="img" aria-label="Four bars in C major. The soprano sings D D C E, C F G E, E G F D, C C."></svg>
+      </section>
+      <svg id="board" viewBox="0 0 384 384" role="img" aria-label="Chessboard for the Queen’s Gambit Declined"></svg>
+    </div>
+    <div class="controls">
+      <button id="play" type="button" aria-controls="music">Play</button>
+      <button id="prev" type="button" aria-label="Previous move">←</button>
+      <button id="next" type="button" aria-label="Next move">→</button>
+      <output id="current" aria-live="off"></output>
+      <input type="range" min="0" max="14" step="1" value="0" aria-label="Move number" id="seek">
+      <audio id="music" preload="auto" src="gambit.mp3"></audio>
+    </div>
+    <div class="info">
+      <p>Each move gives the soprano a note from the file it lands on. The first two moves, <b>d4</b> and <b>d5</b>, both give a D. When Black castles, the king lands on <b>g8</b>, so the soprano sings a G.</p>
+      <p>The alto, tenor and bass sing an original harmony. All four voices are synthesized.</p>
+    </div>
+    <footer><a href="https://github.com/Paul3435">GitHub ↗</a><a href="https://paul3435.github.io/papers/">Papers ↗</a><a href="gambit.mp3" download>Audio ↓</a></footer>
+  </main>
+</body>
+</html>
