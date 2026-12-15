@@ -14,12 +14,11 @@ let last, lit = 0, frame;
 function show(i) {
   if (last === i) return;
   last = i;
-  const s = score[i];
-  const preview = s || score[1];
-  position(preview.position, preview.uci);
-  const number = Math.floor(i / 2) + 1;
-  current.textContent = s ? number + (i % 2 ? '... ' : '. ') + s.move : 'Advance variation';
-  board.setAttribute('aria-label', 'Caro–Kann after ' + (s ? current.textContent : '1. e4 c6'));
+  const s = score[i] || initial;
+  position(s.position, s.uci);
+  current.textContent = s.label;
+  byId('pitch').textContent = s.note || '';
+  board.setAttribute('aria-label', 'Caro–Kann after ' + s.label);
   prev.disabled = i < 0;
   next.disabled = i === score.length - 1;
 }
@@ -31,7 +30,7 @@ function render(t) {
   const elapsed = clock(t);
   byId('time').textContent = elapsed;
   seek.setAttribute('aria-valuetext', elapsed + ' of ' + clock(end));
-  const count = Math.round(t / end * waveform.length);
+  const count = Math.min(waveform.length, Math.round(t / end * waveform.length));
   while (lit < count) bars.children[lit++].classList.add('heard');
   while (lit > count) bars.children[--lit].classList.remove('heard');
 }
@@ -44,6 +43,17 @@ function jump(t) {
   render(t);
   if (music.paused) play.setAttribute('aria-label', music.ended ? 'Replay' : 'Play');
 }
+function updateTime() {
+  const now = new Date();
+  const local = byId('local');
+  local.dateTime = now.toISOString();
+  local.textContent = now.toLocaleTimeString('en-GB', {
+    timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit'
+  });
+}
+updateTime();
+setInterval(updateTime, 10000);
+
 seek.oninput = () => jump(Number(seek.value));
 prev.onclick = () => jump(score[last - 1]?.start || 0);
 next.onclick = () => jump(score[last + 1].start);
@@ -51,7 +61,7 @@ play.onclick = async () => {
   if (!music.paused) return music.pause();
   if (music.ended) jump(0);
   try { await music.play(); }
-  catch { current.textContent = 'MP3 in track notes'; }
+  catch { current.textContent = 'Try the MP3 link'; }
 };
 music.onplay = () => {
   play.setAttribute('aria-label', 'Pause');
