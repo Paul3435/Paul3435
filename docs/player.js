@@ -1,56 +1,76 @@
-const music = document.getElementById('music');
-const play = document.getElementById('play');
-const current = document.getElementById('current');
-const seek = document.getElementById('seek');
-const prev = document.getElementById('prev');
-const next = document.getElementById('next');
-const chords = [...document.querySelectorAll('.chord')];
-const start = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
-let last = -2;
-let frame;
+const byId = id => document.getElementById(id);
+const music = byId('music');
+const play = byId('play');
+const current = byId('current');
+const seek = byId('seek');
+const prev = byId('prev');
+const next = byId('next');
+const clock = seconds => '0:' + String(Math.round(seconds)).padStart(2, '0');
+const bars = byId('bars');
+bars.innerHTML = waveform.map((h,i) =>
+  `<rect x="${4*i+1}" y="${22-h/2}" width="2.3" height="${h}" rx="1.15"/>`
+).join('');
+let last, lit = 0, frame;
 function show(i) {
   if (last === i) return;
   last = i;
   const s = score[i];
-  position(s ? s.position : start, s?.uci);
+  const preview = s || score[1];
+  position(preview.position, preview.uci);
   const number = Math.floor(i / 2) + 1;
-  current.textContent = s ? number + (i % 2 ? '... ' : '. ') + s.move + '  →  ' + s.uci[2].toUpperCase() : 'Start';
-  seek.value = i + 1;
-  seek.setAttribute('aria-valuetext', current.textContent);
+  current.textContent = s ? number + (i % 2 ? '... ' : '. ') + s.move : 'Advance variation';
+  board.setAttribute('aria-label', 'Caro–Kann after ' + (s ? current.textContent : '1. e4 c6'));
   prev.disabled = i < 0;
   next.disabled = i === score.length - 1;
-  chords.forEach((g, index) => g.classList.toggle('active', index === i));
+}
+function render(t) {
+  const end = music.duration || Number(seek.max);
+  const i = score.findLastIndex(step => step.start <= t + .015);
+  show(i);
+  seek.value = t;
+  const elapsed = clock(t);
+  byId('time').textContent = elapsed;
+  seek.setAttribute('aria-valuetext', elapsed + ' of ' + clock(end));
+  const count = Math.round(t / end * waveform.length);
+  while (lit < count) bars.children[lit++].classList.add('heard');
+  while (lit > count) bars.children[--lit].classList.remove('heard');
 }
 function sync() {
-  let i = score.length - 1;
-  while (i >= 0 && score[i].start > music.currentTime + 0.015) i--;
-  show(i);
+  render(music.currentTime);
   if (!music.paused) frame=requestAnimationFrame(sync);
 }
-function jump(i) {
-  if (i < -1 || i >= score.length) return;
-  music.currentTime = score[i]?.start || 0;
-  show(i);
-  if (music.paused) play.textContent = 'Play';
+function jump(t) {
+  music.currentTime = t;
+  render(t);
+  if (music.paused) play.setAttribute('aria-label', music.ended ? 'Replay' : 'Play');
 }
-seek.addEventListener('input', () => jump(Number(seek.value) - 1));
-prev.onclick = () => jump(last - 1);
-next.onclick = () => jump(last + 1);
-chords.forEach((g, i) => g.addEventListener('click', () => jump(i)));
+seek.oninput = () => jump(Number(seek.value));
+prev.onclick = () => jump(score[last - 1]?.start || 0);
+next.onclick = () => jump(score[last + 1].start);
 play.onclick = async () => {
-  if (!music.paused) { music.pause(); return; }
-  if (music.ended) jump(-1);
+  if (!music.paused) return music.pause();
+  if (music.ended) jump(0);
   try { await music.play(); }
-  catch { current.textContent = 'Use audio link'; }
+  catch { current.textContent = 'MP3 in track notes'; }
 };
 music.onplay = () => {
-  play.textContent = 'Pause';
+  play.setAttribute('aria-label', 'Pause');
   cancelAnimationFrame(frame);
   sync();
 };
 music.onpause = () => {
   cancelAnimationFrame(frame);
-  play.textContent = music.ended ? 'Replay' : 'Play';
+  play.setAttribute('aria-label', music.ended ? 'Replay' : 'Play');
+  render(music.currentTime);
 };
-music.onended = () => { play.textContent = 'Replay'; show(score.length - 1); };
-show(-1);
+music.onended = () => {
+  play.setAttribute('aria-label', 'Replay');
+  render(music.duration);
+};
+function metadata() {
+  seek.max = music.duration;
+  byId('length').textContent = clock(music.duration);
+}
+music.onloadedmetadata = metadata;
+if (music.readyState >= 1) metadata();
+render(0);

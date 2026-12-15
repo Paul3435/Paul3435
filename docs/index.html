@@ -3,37 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10332f">
-  <title>Queen’s Gambit Declined · Paul M.</title>
-  <meta name="description" content="Four bars for four voices, scored from the first seven moves of a chess opening.">
-  <meta property="og:image" content="https://paul3435.github.io/Paul3435/opening.png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="score.js"></script>
-  <script defer src="art.js"></script>
-  <script defer src="player.js"></script>
+  <meta name="theme-color" content="#131315">
+  <title>Caro–Kann · Paul M.</title>
+  <meta name="description" content="A chess opening scored for keys and a small synth choir.">
+  <meta property="og:image" content="https://paul3435.github.io/Paul3435/caro-kann.png">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="caro.js"></script>
+  <script defer src="art.js?v=2"></script>
+  <script defer src="player.js?v=2"></script>
 </head>
 <body>
   <main>
-    <div class="folio">
-      <section>
-        <div class="title"><h1>Paul M<span>.</span></h1><div class="mark"><span>Queen’s Gambit Declined</span><small>FOR FOUR VOICES</small></div></div>
-        <svg id="staff" viewBox="0 0 824 263" role="img" aria-label="Four bars in C major. The soprano sings D D C E, C F G E, E G F D, C C."></svg>
-      </section>
-      <svg id="board" viewBox="0 0 384 384" role="img" aria-label="Chessboard for the Queen’s Gambit Declined"></svg>
+    <svg id="board" viewBox="0 0 384 384" role="img" aria-label="Caro–Kann after 1. e4 c6"></svg>
+    <div class="track">
+      <div>
+        <h1>Caro–Kann</h1>
+        <output id="current" aria-live="off">Advance variation</output>
+      </div>
+      <div class="buttons">
+        <button id="prev" type="button" aria-label="Previous move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zM19 5v14L8 12Z"/></svg></button>
+        <button id="play" type="button" aria-controls="music" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4v16L20 12z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+        </button>
+        <button id="next" type="button" aria-label="Next move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l11-7zM17 5h2v14h-2z"/></svg></button>
+      </div>
     </div>
-    <div class="controls">
-      <button id="play" type="button" aria-controls="music">Play</button>
-      <button id="prev" type="button" aria-label="Previous move">←</button>
-      <button id="next" type="button" aria-label="Next move">→</button>
-      <output id="current" aria-live="off"></output>
-      <input type="range" min="0" max="14" step="1" value="0" aria-label="Move number" id="seek">
-      <audio id="music" preload="auto" src="gambit.mp3"></audio>
+    <label class="wave">
+      <svg viewBox="0 0 336 44" preserveAspectRatio="none" aria-hidden="true" id="bars"></svg>
+      <input type="range" min="0" max="14.55" step="0.05" value="0" aria-label="Seek" id="seek">
+    </label>
+    <div class="time"><span id="time">0:00</span><span id="length">0:15</span></div>
+    <audio id="music" preload="auto" src="caro-kann.mp3"></audio>
+    <div class="notes">
+      <a href="https://github.com/Paul3435">Paul M.</a>
+      <details>
+        <summary>Track notes</summary>
+        <p>Each move gives the melody a note. White plays e4, Black answers c6, and the tune starts on E and C. Soft keys double the top line of a four-part synth choir.</p>
+        <a href="caro-kann.mp3" download>Download MP3</a>
+      </details>
     </div>
-    <div class="info">
-      <p>Each move gives the soprano a note from the file it lands on. The first two moves, <b>d4</b> and <b>d5</b>, both give a D. When Black castles, the king lands on <b>g8</b>, so the soprano sings a G.</p>
-      <p>The alto, tenor and bass sing an original harmony. All four voices are synthesized.</p>
-    </div>
-    <footer><a href="https://github.com/Paul3435">GitHub ↗</a><a href="https://paul3435.github.io/papers/">Papers ↗</a><a href="gambit.mp3" download>Audio ↓</a></footer>
   </main>
 </body>
 </html>

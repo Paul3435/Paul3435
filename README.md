@@ -1,5 +1,8 @@
-[![Paul M. · Queen’s Gambit Declined for four voices. Play the score and follow the moves.](docs/opening.png)](https://paul3435.github.io/Paul3435/)
+<a href="https://paul3435.github.io/Paul3435/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Paul3435/Paul3435/main/docs/caro-kann-dark.png">
+    <img alt="Play Caro–Kann, a 15-second piece for keys and synth choir" width="432" src="https://raw.githubusercontent.com/Paul3435/Paul3435/main/docs/caro-kann.png">
+  </picture>
+</a>
 
-I write software and sing in a choir. [Play the opening](https://paul3435.github.io/Paul3435/) to hear the moves as a soprano line with three voices underneath.
-
-[**Papers**](https://paul3435.github.io/papers/)  ·  [Bend light around two stars](https://paul3435.github.io/caustic-atlas/)  ·  [Find conservation laws in noisy orbits](https://github.com/Paul3435/noethers-sieve)
+[papers](https://paul3435.github.io/papers/) &nbsp; · &nbsp; [caustic atlas](https://paul3435.github.io/caustic-atlas/) &nbsp; · &nbsp; [noether’s sieve](https://github.com/Paul3435/noethers-sieve)
