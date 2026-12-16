@@ -18,7 +18,7 @@ body {
 }
 h1, h2, p { margin: 0 }
 a { color: inherit; text-decoration: none }
-a:hover, summary:hover { color: var(--accent) }
+a:hover { color: var(--accent) }
 svg { display: block; width: 100%; height: auto }
 .arrow, .symbol { fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linejoin: round; stroke-linecap: round }
 .arrow { width: .84em; display: inline-block; vertical-align: -.03em; margin-left: .14em }
@@ -53,7 +53,7 @@ h2 { font: italic 400 clamp(49px, 7.5vw, 78px)/1.07 Georgia, "Times New Roman", 
 #pitch { font-size: 15px; color: var(--accent) }
 #pitch:not(:empty)::before { content: '·'; margin: 0 .65em; color: var(--dim) }
 button { outline-offset: 3px; padding: 0; border: 0; background: none; color: var(--ink); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center }
-button:enabled, summary, input { cursor: pointer }
+button:enabled, input { cursor: pointer }
 button:disabled { opacity: .32 }
 button svg { width: 23px; fill: currentColor }
 #play { background: var(--accent); color: #211a2c; width: 50px; height: 50px; margin: 0 4px }
@@ -67,13 +67,7 @@ button:hover:enabled { color: var(--accent) }
 input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0 }
 :focus-visible, .wave:focus-within { outline: 2px solid var(--accent); outline-offset: 4px }
 .time { margin-top: 3px; font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums }
-.notes { margin-top: 18px; align-items: baseline; position: relative; font-size: 14px; color: var(--dim) }
-.download { position: absolute; top: 0; right: 0 }
-summary { list-style: none; width: max-content }
-summary::-webkit-details-marker { display: none }
-summary::after { content: ' +'; color: var(--accent) }
-details[open] summary::after { content: ' −' }
-details p { line-height: 1.62; margin-top: .9em; text-wrap: pretty }
+.notes { margin-top: 18px; justify-content: flex-end; font-size: 14px; color: var(--dim) }
 .work a {
   display: grid;
   grid-template-columns: 30px 28% 1fr auto;
